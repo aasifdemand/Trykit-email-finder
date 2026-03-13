@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            width: 400px;
+            padding: 16px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 12px;
+        }
+        .header h1 {
+            font-size: 18px;
+            margin: 0;
+            color: #2d3748;
+        }
+        .server-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px;
+            background: #f7fafc;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+        .status-connected {
+            background: #48bb78;
+        }
+        .status-disconnected {
+            background: #f56565;
+        }
+        .upload-area {
+            border: 2px dashed #cbd5e0;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .upload-area:hover {
+            border-color: #667eea;
+            background: #f7fafc;
+        }
+        .upload-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+        .file-info {
+            font-size: 12px;
+            color: #718096;
+            margin-top: 8px;
+        }
+        .jobs-list {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+        }
+        .job-item {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .job-item:hover {
+            background: #f7fafc;
+        }
+        .job-item:last-child {
+            border-bottom: none;
+        }
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        .job-name {
+            font-weight: 500;
+            color: #2d3748;
+        }
+        .job-status {
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 12px;
+        }
+        .status-processing { background: #fef3c7; color: #92400e; }
+        .status-completed { background: #d1fae5; color: #065f46; }
+        .status-failed { background: #fee2e2; color: #991b1b; }
+        .job-progress {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+        }
+        .progress-bar {
+            flex: 1;
+            height: 4px;
+            background: #e2e8f0;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: #667eea;
+            transition: width 0.3s;
+        }
+        .job-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .btn {
+            padding: 4px 8px;
+            font-size: 11px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #5a67d8;
+        }
+        .btn-danger {
+            background: #f56565;
+            color: white;
+        }
+        .btn-danger:hover {
+            background: #e53e3e;
+        }
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+        .settings {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .server-url-input {
+            width: 100%;
+            padding: 6px;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <span>📧</span>
+            <h1>Email Finder Platform</h1>
+        </div>
+
+        <div class="server-status" id="serverStatus">
+            <span class="status-indicator" id="statusIndicator"></span>
+            <span id="statusText">Checking server...</span>
+        </div>
+
+        <div class="upload-area" id="uploadArea">
+            <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" hidden>
+            <div class="upload-icon">📤</div>
+            <div>Click to upload Excel file</div>
+            <div class="file-info">Supports .xlsx, .xls, .csv (max 50MB)</div>
+        </div>
+
+        <div id="jobsSection">
+            <h3 style="font-size: 14px; margin: 8px 0;">Recent Jobs</h3>
+            <div class="jobs-list" id="jobsList">
+                <div style="text-align: center; padding: 20px; color: #a0aec0;">
+                    No jobs yet
+                </div>
+            </div>
+        </div>
+
+        <div class="settings">
+            <button class="btn btn-secondary" id="refreshBtn">🔄 Refresh</button>
+            <button class="btn btn-secondary" id="settingsBtn">⚙️ Settings</button>
+        </div>
+
+        <div id="settingsPanel" class="hidden">
+            <input type="text" class="server-url-input" id="serverUrl" 
+                   placeholder="Server URL (e.g., https://your-app.onrender.com)">
+            <div style="display: flex; gap: 8px; margin-top: 8px;">
+                <button class="btn btn-primary" id="saveSettingsBtn">Save</button>
+                <button class="btn btn-secondary" id="cancelSettingsBtn">Cancel</button>
+            </div>
+        </div>
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Finder - Excel Batch Processing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📧 Email Finder</h1>
+            <p>Upload Excel file with Full Name and Website columns to find email addresses</p>
+        </header>
+
+        <main>
+            <div class="config-section">
+                <div class="input-group">
+                    <label for="sessionToken">Session Token</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="sessionToken" placeholder="Paste your session token here...">
+                        <span class="token-hint">Used for authentication with trykitt.ai</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" hidden>
+                    <div class="upload-content">
+                        <div class="upload-icon">📤</div>
+                        <h3>Drag & Drop Excel File Here</h3>
+                        <p>or click to browse</p>
+                        <p class="file-hint">Supports: .xlsx, .xls, .csv (Max 50MB)</p>
+                    </div>
+                </div>
+
+                <div class="template-section">
+                    <h4>📋 Excel Format Required:</h4>
+                    <table class="template-table">
+                        <thead>
+                            <tr>
+                                <th>Full Name</th>
+                                <th>Website</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>John Doe</td>
+                                <td>example.com</td>
+                            </tr>
+                            <tr>
+                                <td>Jane Smith</td>
+                                <td>company.com</td>
+                            </tr>
+                            <tr>
+                                <td>Bob Johnson</td>
+                                <td>business.org</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="progress-section hidden" id="progressSection">
+                <h3>Processing Progress</h3>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <div class="progress-info">
+                    <span id="progressText">0%</span>
+                    <span id="processedCount">0/0</span>
+                </div>
+                <div class="current-item" id="currentItem">
+                    Processing: <span></span>
+                </div>
+            </div>
+
+            <div class="results-section hidden" id="resultsSection">
+                <h3>Processing Complete! 🎉</h3>
+                <div class="summary">
+                    <div class="summary-card">
+                        <div class="summary-label">Total Processed</div>
+                        <div class="summary-value" id="totalProcessed">0</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-label">Emails Found</div>
+                        <div class="summary-value" id="emailsFound">0</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-label">Not Found</div>
+                        <div class="summary-value" id="notFound">0</div>
+                    </div>
+                </div>
+
+                <div class="download-section">
+                    <button class="download-btn" id="downloadBtn">
+                        ⬇️ Download Results (Excel)
+                    </button>
+                    <button class="new-upload-btn" id="newUploadBtn">
+                        📁 Process Another File
+                    </button>
+                </div>
+
+                <div class="preview-table-container">
+                    <h4>Preview Results</h4>
+                    <table class="preview-table" id="previewTable">
+                        <thead>
+                            <tr>
+                                <th>S.No</th>
+                                <th>Full Name</th>
+                                <th>Website</th>
+                                <th>Email Found</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="previewBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="error-message hidden" id="errorMessage"></div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
