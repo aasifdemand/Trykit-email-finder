@@ -207,8 +207,16 @@
         </div>
 
         <div id="settingsPanel" class="hidden">
-            <input type="text" class="server-url-input" id="serverUrl" 
-                   placeholder="Server URL (e.g., https://your-app.onrender.com)">
+            <div style="margin-top: 8px;">
+                <label style="font-size: 11px; color: #718096;">Server URL</label>
+                <input type="text" class="server-url-input" id="serverUrl" 
+                       placeholder="http://localhost:3000" style="margin-top: 4px;">
+            </div>
+            <div style="margin-top: 12px;">
+                <label style="font-size: 11px; color: #718096;">Session Token</label>
+                <input type="password" class="server-url-input" id="sessionToken" 
+                       placeholder="Paste session token here..." style="margin-top: 4px;">
+            </div>
             <div style="display: flex; gap: 8px; margin-top: 8px;">
                 <button class="btn btn-primary" id="saveSettingsBtn">Save</button>
                 <button class="btn btn-secondary" id="cancelSettingsBtn">Cancel</button>

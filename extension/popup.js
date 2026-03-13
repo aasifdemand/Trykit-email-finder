@@ -1,6 +1,7 @@
 class EmailFinderExtension {
   constructor() {
     this.serverUrl = "";
+    this.sessionToken = "";
     this.pollingIntervals = {};
     this.init();
   }
@@ -13,9 +14,12 @@ class EmailFinderExtension {
   }
 
   async loadSettings() {
-    const result = await chrome.storage.local.get(["serverUrl"]);
+    const result = await chrome.storage.local.get(["serverUrl", "sessionToken"]);
     this.serverUrl = result.serverUrl || "http://localhost:3000";
+    this.sessionToken = result.sessionToken || "";
+    
     document.getElementById("serverUrl").value = this.serverUrl;
+    document.getElementById("sessionToken").value = this.sessionToken;
   }
 
   setupEventListeners() {
@@ -48,9 +52,15 @@ class EmailFinderExtension {
 
   async saveSettings() {
     const newUrl = document.getElementById("serverUrl").value.trim();
+    const newToken = document.getElementById("sessionToken").value.trim();
+    
     if (newUrl) {
       this.serverUrl = newUrl;
-      await chrome.storage.local.set({ serverUrl: newUrl });
+      this.sessionToken = newToken;
+      await chrome.storage.local.set({ 
+        serverUrl: newUrl,
+        sessionToken: newToken 
+      });
       document.getElementById("settingsPanel").classList.add("hidden");
       this.checkServerStatus();
       this.loadJobs();
@@ -84,6 +94,7 @@ class EmailFinderExtension {
 
     const formData = new FormData();
     formData.append("file", file);
+    formData.append("sessionToken", this.sessionToken);
 
     try {
       const response = await fetch(`${this.serverUrl}/api/upload`, {

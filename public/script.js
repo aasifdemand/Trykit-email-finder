@@ -3,12 +3,19 @@ class EmailFinderApp {
     this.currentJobId = null;
     this.pollingInterval = null;
     this.sessionToken = localStorage.getItem("trykit_session_token") || "";
+    this.currentJobId = localStorage.getItem("trykit_current_job_id");
     this.init();
   }
 
   init() {
     this.setupEventListeners();
     this.setupDragAndDrop();
+
+    // Check for existing job
+    if (this.currentJobId) {
+      this.showProgress();
+      this.startPolling(this.currentJobId);
+    }
   }
 
   setupEventListeners() {
@@ -17,6 +24,7 @@ class EmailFinderApp {
     const downloadBtn = document.getElementById("downloadBtn");
     const newUploadBtn = document.getElementById("newUploadBtn");
     const sessionTokenInput = document.getElementById("sessionToken");
+    const cancelBtn = document.getElementById("cancelBtn");
 
     // Load saved token
     if (this.sessionToken) {
@@ -27,6 +35,9 @@ class EmailFinderApp {
     fileInput.addEventListener("change", (e) => this.handleFileSelect(e));
     downloadBtn.addEventListener("click", () => this.downloadResults());
     newUploadBtn.addEventListener("click", () => this.resetUpload());
+
+    // Cancel process
+    cancelBtn.addEventListener("click", () => this.cancelProcess());
 
     // Save token on change
     sessionTokenInput.addEventListener("input", (e) => {
@@ -104,6 +115,7 @@ class EmailFinderApp {
       }
 
       this.currentJobId = data.jobId;
+      localStorage.setItem("trykit_current_job_id", data.jobId);
       this.startPolling(data.jobId);
 
       // Update progress with the data from response
@@ -121,6 +133,7 @@ class EmailFinderApp {
       clearInterval(this.pollingInterval);
     }
 
+    this.checkJobStatus(jobId);
     this.pollingInterval = setInterval(() => this.checkJobStatus(jobId), 2000);
   }
 
@@ -154,6 +167,7 @@ class EmailFinderApp {
 
   completeJob(data) {
     clearInterval(this.pollingInterval);
+    localStorage.removeItem("trykit_current_job_id");
     this.hideProgress();
     this.showResults(data.results);
   }
@@ -226,6 +240,28 @@ class EmailFinderApp {
     resultsSection.classList.remove("hidden");
   }
 
+  async cancelProcess() {
+    if (!this.currentJobId) return;
+
+    if (!confirm("Are you sure you want to cancel the current process?")) {
+      return;
+    }
+
+    try {
+      const response = await fetch(`/api/job/${this.currentJobId}/cancel`, {
+        method: "POST",
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to cancel job");
+      }
+
+      this.showError("Process cancellation requested");
+    } catch (error) {
+      this.showError(error.message);
+    }
+  }
+
   async downloadResults() {
     if (!this.currentJobId) return;
 
@@ -238,6 +274,7 @@ class EmailFinderApp {
 
   resetUpload() {
     this.currentJobId = null;
+    localStorage.removeItem("trykit_current_job_id");
     if (this.pollingInterval) {
       clearInterval(this.pollingInterval);
     }

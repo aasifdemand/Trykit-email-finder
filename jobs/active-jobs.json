@@ -1,0 +1,120 @@
+{
+  "0bb74b80-5e6f-45f2-be8b-fee1dc9336bf": {
+    "id": "0bb74b80-5e6f-45f2-be8b-fee1dc9336bf",
+    "status": "completed",
+    "total": 8,
+    "processed": 8,
+    "results": [
+      {
+        "success": true,
+        "email": "t.kogler@uds.systems",
+        "fullName": "Tamara Kogler",
+        "domain": "uds.systems",
+        "status": "completed",
+        "serialNo": 1
+      },
+      {
+        "success": true,
+        "email": "",
+        "fullName": "Ludovic VELOCCI",
+        "domain": "myunisoft.fr",
+        "status": "completed",
+        "serialNo": 2
+      },
+      {
+        "success": true,
+        "email": "diogo.abreu@blockbastards.io",
+        "fullName": "Diogo Abreu",
+        "domain": "blockbastards.io",
+        "status": "completed",
+        "serialNo": 3
+      },
+      {
+        "success": true,
+        "email": "cmccarthy@epsglobal.com",
+        "fullName": "Ciara McCarthy",
+        "domain": "epsglobal.com",
+        "status": "completed",
+        "serialNo": 4
+      },
+      {
+        "success": true,
+        "email": "danielle.wichall@noblue2.com",
+        "fullName": "Danielle Wichall",
+        "domain": "noblue2.com",
+        "status": "completed",
+        "serialNo": 5
+      },
+      {
+        "success": true,
+        "email": "",
+        "fullName": "Anna Hych",
+        "domain": "avilo.no",
+        "status": "completed",
+        "serialNo": 6
+      },
+      {
+        "success": true,
+        "email": "",
+        "fullName": "Andrii Sirchenko",
+        "domain": "pibox.com",
+        "status": "completed",
+        "serialNo": 7
+      },
+      {
+        "success": true,
+        "email": "",
+        "fullName": "Martijn van Gils",
+        "domain": "icrontech.com",
+        "status": "completed",
+        "serialNo": 8
+      }
+    ],
+    "searches": [
+      {
+        "fullName": "Tamara Kogler",
+        "domain": "uds.systems"
+      },
+      {
+        "fullName": "Ludovic VELOCCI",
+        "domain": "myunisoft.fr"
+      },
+      {
+        "fullName": "Diogo Abreu",
+        "domain": "blockbastards.io"
+      },
+      {
+        "fullName": "Ciara McCarthy",
+        "domain": "epsglobal.com"
+      },
+      {
+        "fullName": "Danielle Wichall",
+        "domain": "noblue2.com"
+      },
+      {
+        "fullName": "Anna Hych",
+        "domain": "avilo.no"
+      },
+      {
+        "fullName": "Andrii Sirchenko",
+        "domain": "pibox.com"
+      },
+      {
+        "fullName": "Martijn van Gils",
+        "domain": "icrontech.com"
+      }
+    ],
+    "sessionToken": "342497aa001a5a008e2f2bd811a8c5c0fa2ac32300c9531147a2265a169693d7",
+    "fileName": "test.xlsx",
+    "createdAt": "2026-03-13T15:56:34.132Z",
+    "lastActivity": "2026-03-13T16:00:30.084Z",
+    "originalFile": "9b77a2b6-f387-4dfb-b33b-928b13a35509-test.xlsx",
+    "currentItem": {
+      "fullName": "Martijn van Gils",
+      "domain": "icrontech.com"
+    },
+    "lastUpdated": "2026-03-13T16:00:42.030Z",
+    "outputFile": "C:\\Users\\Aasif\\Desktop\\trykit\\results\\results-0bb74b80-5e6f-45f2-be8b-fee1dc9336bf.xlsx",
+    "completedAt": "2026-03-13T16:00:42.030Z"
+  }
+}

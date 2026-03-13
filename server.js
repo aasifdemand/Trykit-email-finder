@@ -255,6 +255,12 @@ async function processJob(jobId) {
   const searches = job.searches;
 
   for (let i = job.processed; i < searches.length; i++) {
+    // Check if job was cancelled
+    if (jobs[jobId] && jobs[jobId].status === "cancelled") {
+      console.log(`Job ${jobId} was cancelled. Stopping processing.`);
+      return;
+    }
+
     const search = searches[i];
 
     // Update progress
